@@ -1,0 +1,237 @@
+/* ==========================================================================
+   1. IMPORTAÇÃO DE FONTES E VARIÁVEIS
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Paleta de Cores Profissional */
+    --cor-primaria: #243546;       /* O seu azul predominante */
+    --cor-primaria-hover: #31485e; /* Tom levemente mais claro para interações */
+    --cor-fundo: #f8fafc;          /* Fundo da página (off-white cinza) */
+    --cor-card: #ffffff;           /* Fundo dos blocos (branco puro) */
+    --texto-principal: #334155;    /* Cinza escuro para leitura confortável (não usar preto puro) */
+    --texto-secundario: #64748b;   /* Cinza médio para textos de apoio */
+    --borda-suave: #e2e8f0;        /* Linhas divisórias */
+    --sombra-card: 0 10px 30px -5px rgba(36, 53, 70, 0.08); /* Sombra elegante */
+}
+
+/* ==========================================================================
+   2. RESET E CONFIGURAÇÕES GERAIS
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Fonte moderna e legível */
+    background-color: var(--cor-fundo);
+    color: var(--texto-principal);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   3. CABEÇALHO E NAVEGAÇÃO
+   ========================================================================== */
+header {
+    background-color: var(--cor-card);
+    padding: 1.2rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--borda-suave);
+    /* Sombra bem leve apenas para separar do fundo */
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02); 
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 2.5rem; /* Espaçamento moderno entre itens */
+}
+
+nav ul li a {
+    color: var(--texto-principal);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+nav ul li a:hover {
+    color: var(--cor-primaria);
+}
+
+/* ==========================================================================
+   4. LAYOUT DAS SEÇÕES
+   ========================================================================== */
+section {
+    padding: 6rem 2rem; /* Bastante respiro vertical */
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+section h2 {
+    color: var(--cor-primaria);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+/* Ponto minimalista acompanhando o título */
+section h2::after {
+    content: '.';
+    color: var(--cor-primaria-hover);
+}
+
+p {
+    font-size: 1.1rem;
+    color: var(--texto-secundario);
+    text-align: center;
+}
+
+strong {
+    color: var(--cor-primaria);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   5. CARDS E COMPONENTES
+   ========================================================================== */
+#habilidades, #contato, .projeto-card {
+    background-color: var(--cor-card);
+    border-radius: 16px; /* Bordas mais arredondadas (moderno) */
+    padding: 3rem;
+    box-shadow: var(--sombra-card);
+    border: 1px solid var(--borda-suave);
+}
+
+/* Tags de Habilidades */
+.skills-list {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    list-style: none;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+}
+
+.skills-list li {
+    background-color: #f1f5f9; /* Fundo cinza claro em vez de bloco maciço */
+    color: var(--cor-primaria);
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 1px solid var(--borda-suave);
+    transition: all 0.3s ease;
+}
+
+.skills-list li:hover {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    transform: translateY(-2px); /* Efeito sutil de levantar */
+}
+
+/* Cartão de Projetos */
+.projeto-card {
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.projeto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px -10px rgba(36, 53, 70, 0.15);
+}
+
+.projeto-card h3 {
+    color: var(--cor-primaria);
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Botões */
+.projeto-card a {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 12px 28px;
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.projeto-card a:hover {
+    background-color: var(--cor-primaria-hover);
+    transform: translateY(-2px);
+}
+
+/* Links de Contato */
+.contato-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+    margin-top: 2.5rem;
+}
+
+.contato-links a {
+    color: var(--cor-primaria);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.contato-links a:hover {
+    color: var(--cor-primaria-hover);
+    border-bottom: 2px solid var(--cor-primaria);
+}
+
+/* ==========================================================================
+   6. RODAPÉ
+   ========================================================================== */
+footer {
+    text-align: center;
+    padding: 3rem;
+    background-color: var(--cor-fundo);
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--borda-suave);
+}
+
+/* ==========================================================================
+   7. RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 768px) {
+    nav ul {
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    
+    section {
+        padding: 4rem 1.5rem;
+    }
+
+    #habilidades, #contato, .projeto-card {
+        padding: 2rem 1.5rem;
+    }
+    
+    .contato-links {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
